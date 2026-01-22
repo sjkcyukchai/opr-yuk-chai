@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>OPR SJKC Yuk Chai</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#f0f0f0;
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  background:#0b3c6f;
+  color:#fff;
+}
+header img{height:60px;}
+header h1{
+  flex:1;
+  text-align:center;
+  font-size:18px;
+  margin:0;
+}
+
+/* ===== LAYOUT ===== */
+.container{
+  display:flex;
+  gap:16px;
+  padding:16px;
+}
+.form-box{
+  width:65%;
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+}
+.doc-box{
+  width:35%;
+}
+
+/* ===== FORM ===== */
+label{
+  font-weight:bold;
+  font-size:15px;
+  margin-top:12px;
+  display:block;
+}
+input, textarea{
+  width:100%;
+  font-size:15px;
+  padding:10px;
+  margin-top:4px;
+}
+textarea{
+  min-height:100px;
+}
+
+button{
+  margin-top:16px;
+  padding:14px;
+  width:100%;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* ===== A4 DOCUMENT ===== */
+#report{
+  width:210mm;
+  min-height:297mm;
+  background:#fff;
+  padding:12mm;
+  font-size:11px;
+  margin:auto;
+}
+
+/* ===== DOCUMENT HEADER ===== */
+.report-header{
+  display:flex;
+  align-items:center;
+}
+.report-header img{height:45px;}
+.report-title{
+  flex:1;
+  text-align:center;
+}
+.report-title strong{display:block;}
+
+.opr-bar{
+  margin-top:6px;
+  background:#0b3c6f;
+  color:#fff;
+  text-align:center;
+  padding:4px;
+  font-weight:bold;
+}
+
+/* ===== TABLE ===== */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:6px;
+}
+th, td{
+  border:1px solid #000;
+  padding:4px;
+  vertical-align:top;
+}
+th{
+  width:26%;
+  background:#f2f2f2;
+}
+
+/* ===== IMAGE GRID (4) ===== */
+.image-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:6px;
+  margin-top:6px;
+}
+.image-grid img{
+  width:100%;
+  height:100px;
+  object-fit:cover;
+  border:1px solid #000;
+}
+
+/* ===== SIGN ===== */
+.sign-box{
+  margin-top:12px;
+  display:flex;
+  justify-content:space-between;
+}
+.sign{width:45%;}
+
+/* ===== PRINT ===== */
+@page{
+  size:A4;
+  margin:0;
+}
+@media print{
+  body{background:#fff;}
+  header,.form-box{display:none;}
+  .container{padding:0;}
+  .doc-box{width:100%;}
+  #report{margin:0;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo-sjkc-yuk-chai.png">
+  <h1>LAPORAN OPR SJKC YUK CHAI</h1>
+  <img src="logo-ts25.png">
+</header>
+
+<div class="container">
+
+<!-- ===== BORANG ===== -->
+<div class="form-box">
+<label>Nama Program / Aktiviti</label><input id="nama">
+<label>Anjuran</label><input id="anjuran">
+<label>Tarikh</label><input id="tarikh">
+<label>Masa</label><input id="masa">
+<label>Tempat</label><input id="tempat">
+<label>Sasaran</label><textarea id="sasaran"></textarea>
+<label>Objektif</label><textarea id="objektif"></textarea>
+<label>Aktiviti</label><textarea id="aktiviti"></textarea>
+<label>Kekuatan</label><textarea id="kekuatan"></textarea>
+<label>Kelemahan</label><textarea id="kelemahan"></textarea>
+
+<hr>
+
+<label>Disediakan oleh</label>
+<input id="nama_sedia" oninput="this.value=this.value.toUpperCase()">
+
+<label>Jawatan</label>
+<input id="jawatan_sedia" oninput="this.value=this.value.toUpperCase()">
+
+<label>Disahkan oleh</label>
+<input id="nama_sah" oninput="this.value=this.value.toUpperCase()">
+
+<label>Jawatan</label>
+<input id="jawatan_sah" oninput="this.value=this.value.toUpperCase()">
+
+<label>Muat Naik Gambar (maks 4)</label>
+<input type="file" id="gambar" multiple>
+
+<button onclick="jana()">Save / Generate PDF</button>
+</div>
+
+<!-- ===== DOKUMEN ===== -->
+<div class="doc-box">
+<div id="report">
+
+<div class="report-header">
+  <img src="logo-sjkc-yuk-chai.png">
+  <div class="report-title">
+    <strong>KEMENTERIAN PENDIDIKAN MALAYSIA</strong>
+    <strong>SJKC YUK CHAI</strong>
+    TAMAN MEGAH, 47301 PETALING JAYA<br>
+    SELANGOR DARUL EHSAN
+  </div>
+  <img src="logo-ts25.png">
+</div>
+
+<div class="opr-bar">LAPORAN ONE PAGE REPORT (OPR)</div>
+
+<table>
+<tr><th>Nama Program</th><td id="r_nama"></td></tr>
+<tr><th>Anjuran</th><td id="r_anjuran"></td></tr>
+<tr><th>Tarikh</th><td id="r_tarikh"></td></tr>
+<tr><th>Masa</th><td id="r_masa"></td></tr>
+<tr><th>Tempat</th><td id="r_tempat"></td></tr>
+<tr><th>Sasaran</th><td id="r_sasaran"></td></tr>
+<tr><th>Objektif</th><td id="r_objektif"></td></tr>
+<tr><th>Aktiviti</th><td id="r_aktiviti"></td></tr>
+<tr><th>Kekuatan</th><td id="r_kekuatan"></td></tr>
+<tr><th>Kelemahan</th><td id="r_kelemahan"></td></tr>
+</table>
+
+<div class="image-grid" id="imgPreview"></div>
+
+<div class="sign-box">
+  <div class="sign">
+    <strong>DISEDIAKAN OLEH</strong><br><br>
+    ___________________________<br>
+    (<span id="r_nama_sedia"></span>)<br>
+    <span id="r_jawatan_sedia"></span><br>
+    Tarikh: <span id="r_tarikh_sedia"></span>
+  </div>
+
+  <div class="sign">
+    <strong>DISAHKAN OLEH</strong><br><br>
+    ___________________________<br>
+    (<span id="r_nama_sah"></span>)<br>
+    <span id="r_jawatan_sah"></span><br>
+    Tarikh: <span id="r_tarikh_sah"></span>
+  </div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<script>
+function jana(){
+  r_nama.innerText=nama.value;
+  r_anjuran.innerText=anjuran.value;
+  r_tarikh.innerText=tarikh.value;
+  r_masa.innerText=masa.value;
+  r_tempat.innerText=tempat.value;
+  r_sasaran.innerText=sasaran.value;
+  r_objektif.innerText=objektif.value;
+  r_aktiviti.innerText=aktiviti.value;
+  r_kekuatan.innerText=kekuatan.value;
+  r_kelemahan.innerText=kelemahan.value;
+
+  r_nama_sedia.innerText=nama_sedia.value;
+  r_jawatan_sedia.innerText=jawatan_sedia.value;
+  r_nama_sah.innerText=nama_sah.value;
+  r_jawatan_sah.innerText=jawatan_sah.value;
+
+  let today=new Date().toLocaleDateString("ms-MY");
+  r_tarikh_sedia.innerText=today;
+  r_tarikh_sah.innerText=today;
+
+  imgPreview.innerHTML="";
+  if(gambar.files.length>4){
+    alert("Maksimum 4 gambar sahaja");
+    return;
+  }
+  for(let f of gambar.files){
+    let img=document.createElement("img");
+    img.src=URL.createObjectURL(f);
+    imgPreview.appendChild(img);
+  }
+
+  window.print();
+}
+</script>
+
+</body>
+</html>
